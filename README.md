@@ -7,11 +7,19 @@ layer-to-layer (L2L) streaming engine: the base weights stay frozen in CPU memor
 streamed to the GPU one layer at a time; only a 33M-parameter LoRA adapter (<1% of the
 model) is trained.
 
+<p align="center"><img src="docs/img/engine.svg" alt="Layer-to-layer streaming: frozen Qwen3-4B weights in CPU RAM, one layer at a time copied to an 8 GB GPU that holds only the LoRA adapter, activations and KV cache" width="720"></p>
+
 **Result: an honest negative.** The adapter beats the base model (+5.6 points on 500
 held-out puzzles), but a shuffled-reward control beats it too, and most of the gain is
 answers finishing inside the token limit rather than better arithmetic. So my verdict is
 **DON'T SHIP** (`report/report.pdf`). The engine, the memory cap, exact resume and the two
 independent checkers are verified.
+
+<p align="center"><img src="docs/img/accuracy.svg" alt="Held-out accuracy on 500 puzzles: base 19.2%, trained 24.8%, shuffled-reward control 28.8%" width="720"></p>
+
+<p align="center"><img src="docs/img/reward.svg" alt="Training reward over 40 GRPO steps: the trained run and the shuffled-reward control track each other closely" width="720"></p>
+
+Figures are built from the saved results by `uv run python scripts/make_figures.py`.
 
 ## Deliverables
 | What | Where |
