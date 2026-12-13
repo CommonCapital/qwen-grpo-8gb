@@ -1,0 +1,26 @@
+[project]
+name = "grpo8gb"
+version = "0.1.0"
+description = "GRPO + LoRA on Qwen3-4B under an 8 GB GPU cap, with a custom layer-to-layer streaming engine"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "transformers>=4.51",
+    "jinja2>=3.1",
+    "torch>=2.15.0",
+    "safetensors>=0.8.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grpo8gb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

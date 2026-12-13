@@ -1,0 +1,1 @@
+AssertionError: adapter(s) not attached: ['main', 'control']. Add Input -> Your Work -> grpo_train_main / grpo_train_control
